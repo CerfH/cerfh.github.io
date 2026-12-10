@@ -108,7 +108,7 @@
       <h1 id="name" data-cn="黄振宇">Zhenyu Huang</h1>
       <p class="secondary-name" lang="zh-CN" data-cn="Zhenyu Huang">黄振宇</p>
       <h2 data-cn="南京大学">Nanjing University</h2>
-      <p class="degree" data-cn="智能科学与技术学院">School of Intelligence Science and Technology (IS)</p>
+      <p class="degree"><a id="school-link" href="https://is.nju.edu.cn/is_en/" data-cn="智能科学与技术学院">School of Intelligence Science and Technology</a></p>
       <p class="class"><span data-cn="本科">Undergraduate</span> · 2024–2028</p>
       <div class="links">
         <a href="https://github.com/CerfH">GitHub</a>
@@ -264,6 +264,7 @@
       root.lang = state.language;
       secondaryName.lang = isChinese ? 'en' : 'zh-CN';
       document.title = isChinese ? '黄振宇 · 南京大学' : 'Zhenyu Huang · Nanjing University';
+      document.querySelector('#school-link').href = isChinese ? 'https://is.nju.edu.cn/' : 'https://is.nju.edu.cn/is_en/';
       for (const { element, attribute, english, chinese } of translations) {
         const text = isChinese ? chinese : english;
         if (attribute) element.setAttribute(attribute, text);
