@@ -1,267 +1,305 @@
 <!doctype html>
-<!-- Single-page layout inspired by https://github.com/boyugou/academic-homepage-template -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zhenyu Huang, an undergraduate researcher at Nanjing University working on embodied navigation and lifelong embodied agents.">
-  <meta name="color-scheme" content="light dark">
-  <title>Zhenyu Huang · Academic Homepage</title>
+  <meta name="description" content="Zhenyu Huang, Nanjing University undergraduate working on embodied navigation and lifelong embodied agents.">
+  <title>Zhenyu Huang · Nanjing University</title>
   <link rel="canonical" href="https://cerfh.github.io/">
   <style>
     :root {
-      color-scheme: light dark;
-      --background: #f7f8f5;
-      --surface: #eef3ee;
-      --text: #192821;
-      --muted: #4b6054;
-      --accent: #00694e;
-      --line: #cbd9d0;
-      --serif: Georgia, "Times New Roman", serif;
-      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+      color-scheme: light;
+      --ink: #152135;
+      --muted: #526174;
+      --blue: #19488c;
+      --line: #dce4ee;
+      --wash: #eef3f9;
+      --paper: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --background: #101915; --surface: #18281f; --text: #edf4ee;
-        --muted: #b2c5b8; --accent: #84dbb6; --line: #395144;
-      }
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --background: #101915; --surface: #18281f; --text: #edf4ee;
-      --muted: #b2c5b8; --accent: #84dbb6; --line: #395144;
-    }
-    :root[data-theme="light"] { color-scheme: light; }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    a { color: var(--accent); text-underline-offset: .24em; }
-    a:hover { text-decoration-thickness: .12em; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .wrap { width: min(69rem, calc(100% - 3rem)); margin-inline: auto; }
-    .skip { position: absolute; top: .5rem; left: 1rem; padding: .7rem; transform: translateY(-160%); background: var(--background); }
-    .skip:focus { transform: none; }
-    .site-header { border-bottom: 1px solid var(--line); }
-    .top { min-height: 4.5rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
-    .wordmark { color: var(--text); font-weight: 700; text-decoration: none; }
-    nav, .profile-links, .paper-links { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.3rem; }
-    nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
-    nav a:hover { text-decoration: underline; }
-    button { color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: .4rem; padding: .48rem .7rem; font: inherit; font-size: .875rem; cursor: pointer; }
-    button[hidden] { display: none; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: clamp(3rem, 8vw, 7rem) 0; }
-    .affiliation, .meta, .coordinates { font: .875rem/1.5 var(--mono); color: var(--accent); }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.6; }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    a:focus-visible, button:focus-visible { outline: .15rem solid var(--blue); outline-offset: .18rem; }
     h1, h2, h3, p { margin: 0; }
-    h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
-    h1 { font-size: clamp(3rem, 8vw, 6.5rem); margin: .45rem 0; }
-    .name-cn { font-size: 1.35rem; color: var(--muted); letter-spacing: .17em; }
-    .intro { margin-top: 1.35rem; max-width: 54ch; font-size: 1.125rem; }
-    .profile-links { margin-top: 1.35rem; font-weight: 600; }
-    .map { position: relative; overflow: hidden; width: 100%; min-width: 0; min-height: 15rem; aspect-ratio: 1.15; border: 1px solid var(--line); border-radius: .65rem; background-color: var(--surface); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 1.65rem 1.65rem; }
-    .room { position: absolute; background: var(--surface); border: 1px solid var(--muted); opacity: .65; }
-    .room-a { inset: 13% 50% 58% 12%; }
-    .room-b { inset: 13% 13% 48% 55%; }
-    .room-c { inset: 49% 65% 20% 12%; }
-    .room-d { inset: 59% 13% 20% 46%; }
-    .route { position: absolute; inset: 34% 26% 30% 24%; background: var(--accent); clip-path: polygon(0 100%, 0 68%, 38% 68%, 38% 18%, 100% 18%, 100% 0, 98% 0, 98% 16%, 36% 16%, 36% 66%, 2% 66%, 2% 100%); }
-    .point { position: absolute; width: .75rem; height: .75rem; transform: translate(-50%, -50%); background: var(--surface); border: 2px solid var(--accent); border-radius: 50%; }
-    .point-start { left: 24%; top: 70%; background: var(--accent); }
-    .point-goal { left: 74%; top: 34%; box-shadow: 0 0 0 .35rem color-mix(in srgb, var(--accent) 18%, transparent); }
-    .coordinates { position: absolute; bottom: .75rem; right: .75rem; background: var(--surface); padding: .17rem .45rem; font-size: .75rem; }
-    section { display: grid; grid-template-columns: minmax(10rem, 24%) minmax(0, 1fr); gap: 1.6rem; padding: clamp(2rem, 5vw, 3.8rem) 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); }
-    h3 { line-height: 1.35; font-size: 1.125rem; margin-block: .2rem; }
-    h3 a { color: var(--text); text-decoration: none; }
-    h3 a:hover { text-decoration: underline; }
-    .paper { display: grid; grid-template-columns: minmax(9rem, 29%) minmax(0, 1fr); gap: 1.25rem; padding-block: 1.4rem; }
-    .paper:first-child, .entry:first-child { padding-top: 0; }
-    .paper + .paper, .entry + .entry { border-top: 1px solid var(--line); }
-    .figure { display: grid; place-items: center; align-self: start; aspect-ratio: 1.52; overflow: hidden; border: 1px solid var(--line); border-radius: .45rem; background: var(--surface); position: relative; text-decoration: none; }
-    .figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
-    .figure img[hidden] { display: none; }
-    .figure span { font: .875rem var(--mono); }
-    .paper-links { margin-top: .42rem; font-size: .9rem; }
-    .authors, .entry p { color: var(--muted); }
-    .authors { font-size: .9rem; }
-    .paper-summary { margin-top: .4rem; }
-    .entry { padding-block: 1.15rem; }
-    .entry p + p { margin-top: .3rem; }
-    footer { border-top: 1px solid var(--line); padding: 1.45rem 0 2.4rem; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 51rem) {
-      .hero { gap: 1.5rem; }
-      section { grid-template-columns: 1fr; }
+    .shell { width: min(72rem, calc(100% - 4.5rem)); margin-inline: auto; }
+    .bar { border-bottom: 1px solid var(--line); }
+    .bar-inner { min-height: 4rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+    .home { color: var(--ink); font-size: .94rem; font-weight: 700; text-decoration: none; }
+    .bar-links, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
+    .bar-links > a { color: var(--muted); font-size: .875rem; text-decoration: none; }
+    .bar-links > a:hover { text-decoration: underline; }
+    .toggle { display: inline-flex; align-items: center; gap: .125rem; border: 1px solid var(--line); background: var(--wash); border-radius: .45rem; padding: .125rem; }
+    button { appearance: none; font: inherit; }
+    .toggle button { border: 0; border-radius: .3rem; padding: .3rem .62rem; min-height: 2rem; color: var(--muted); background: transparent; cursor: pointer; font-size: .84rem; font-weight: 650; }
+    .toggle button:hover { color: var(--blue); }
+    .toggle button[aria-pressed="true"] { background: var(--blue); color: white; }
+    .layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3.3fr); gap: clamp(2.5rem, 5vw, 5rem); padding-block: clamp(2.25rem, 5vw, 4.3rem) 4rem; }
+    .profile { align-self: start; padding-block: .15rem 1rem; }
+    .profile h1 { font-size: clamp(1.85rem, 3.2vw, 2.65rem); font-weight: 760; letter-spacing: -.05em; line-height: 1.08; }
+    .secondary-name { margin-top: .4rem; color: var(--muted); font-size: 1rem; }
+    .profile h2 { margin-top: 1.5rem; font-size: 1rem; line-height: 1.4; }
+    .degree { margin-top: .27rem; color: var(--muted); max-width: 24ch; font-size: .94rem; }
+    .class { margin-top: .45rem; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+    .profile .links { margin-top: .95rem; font-size: .9rem; }
+    .content { min-width: 0; }
+    .about h2, .section-title h2, .experience h2 { font-weight: 730; font-size: clamp(1.35rem, 3vw, 1.75rem); letter-spacing: -.022em; line-height: 1.25; }
+    .about p { max-width: 65ch; margin-top: .55rem; }
+    .publications { margin-top: 2.05rem; }
+    .section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+    .equal { color: var(--muted); font-size: .85rem; margin-top: .65rem; }
+    .equal sup, .authors sup { color: var(--blue); font-weight: 750; }
+    .paper { display: grid; grid-template-columns: minmax(10.5rem, 30%) minmax(0, 1fr); align-items: start; gap: 1.2rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
+    .thumbnail { aspect-ratio: 1.65; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: .45rem; background: #f4f7fb; }
+    .thumbnail img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .thumbnail.photo img { object-fit: cover; }
+    .paper h3 { font-size: 1rem; font-weight: 730; line-height: 1.35; }
+    .paper h3 a { text-decoration: none; }
+    .paper h3 a:hover { text-decoration: underline; }
+    .authors, .venue { margin-top: .3rem; font-size: .875rem; color: var(--muted); line-height: 1.5; }
+    .authors strong { color: var(--ink); }
+    .venue { font-weight: 600; }
+    .paper-summary { font-size: .9rem; line-height: 1.5; margin-top: .35rem; }
+    .paper .links { margin-top: .38rem; font-size: .84rem; }
+    .experience { margin-top: 1.8rem; }
+    .internship { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; padding-block: .65rem; }
+    .internship:first-of-type { margin-top: .5rem; }
+    .internship + .internship { border-top: 1px solid var(--line); }
+    .internship h3 { font-size: .98rem; }
+    .internship p, .internship time { font-size: .87rem; color: var(--muted); }
+    :lang(zh-CN) .profile h1 { letter-spacing: .01em; }
+    @media (max-width: 48rem) {
+      .shell { width: calc(100% - 2.5rem); }
+      .layout { grid-template-columns: 1fr; gap: 1.6rem; }
+      .profile { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+      .profile h2 { margin-top: .85rem; }
+      .degree { max-width: none; }
     }
-    @media (max-width: 37rem) {
-      .wrap { width: calc(100% - 2rem); }
-      .top { flex-wrap: wrap; padding: .8rem 0; gap: .4rem .8rem; }
-      nav { gap: .55rem .8rem; }
-      .hero { grid-template-columns: 1fr; }
-      .map { min-height: 0; aspect-ratio: 2; }
-      .paper { grid-template-columns: 1fr; gap: .75rem; }
-      .figure { width: min(100%, 19rem); }
+    @media (max-width: 31rem) {
+      .shell { width: calc(100% - 2rem); }
+      .paper { grid-template-columns: 1fr; gap: .7rem; }
+      .thumbnail { width: min(100%, 20rem); }
+      .bar-links > a { display: none; }
+      .internship { grid-template-columns: 1fr; gap: .15rem; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <div class="wrap top">
-      <a class="wordmark" href="#top">Zhenyu Huang</a>
-      <nav aria-label="Main navigation">
-        <a href="#publications">Publications</a>
-        <a href="#research">Research</a>
-        <a href="#internships">Internships</a>
-        <a href="#education">Education</a>
-        <button type="button" id="theme" hidden>Dark mode</button>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap" id="main">
-    <div class="hero">
-      <div>
-        <p class="affiliation">Nanjing University</p>
-        <h1>Zhenyu Huang</h1>
-        <p class="name-cn" lang="zh-CN">黄振宇</p>
-        <p class="intro">I am an undergraduate at Nanjing University working on embodied AI. I study how robots navigate, remember what they see, and use past experience to solve new tasks.</p>
-        <div class="profile-links">
-          <a href="https://github.com/CerfH">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=9maMU1cAAAAJ&amp;hl=en">Google Scholar</a>
+  <header class="bar" id="top">
+    <div class="shell bar-inner">
+      <a class="home" href="#top" data-cn="黄振宇的个人主页">Zhenyu Huang</a>
+      <div class="bar-links">
+        <a href="#publications" data-cn="论文">Publications</a>
+        <a href="#internships" data-cn="实习">Internships</a>
+        <div class="toggle" role="group" aria-label="Language" data-cn-label="语言" id="language" hidden>
+          <button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-language="zh-CN" aria-label="中文" aria-pressed="false">CN</button>
         </div>
       </div>
-      <div class="map" role="img" aria-label="Illustrative indoor floor plan with a robot navigation path">
-        <span class="room room-a"></span><span class="room room-b"></span><span class="room room-c"></span><span class="room room-d"></span>
-        <span class="route"></span><span class="point point-start"></span><span class="point point-goal"></span>
-        <span class="coordinates" aria-hidden="true">Navigation sketch</span>
-      </div>
     </div>
+  </header>
 
-    <section id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">Selected publications</h2>
-      <div>
-        <article class="paper">
-          <a class="figure" href="https://arxiv.org/html/2608.28279v1" aria-label="View STEGNav in the paper">
-            <span>STEGNav</span>
-            <img src="https://arxiv.org/html/2608.28279v1/case_study_1.png" alt="STEGNav language-guided navigation trajectory and observations" referrerpolicy="no-referrer" loading="lazy" width="420" height="278">
-          </a>
-          <div>
-            <p class="meta">arXiv preprint · 2026</p>
-            <h3><a href="https://arxiv.org/abs/2608.28279">STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation</a></h3>
-            <p class="authors">Yang Chen, <strong>Zhenyu Huang</strong>, Wenbo Fu, Danyang Peng, Shi-Yu Tian, Kun-Yang Yu, Lan-Zhe Guo</p>
-            <p class="paper-summary">A navigation agent uses a spatio-temporal graph to choose where to explore and reuse successful trajectories across tasks.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2608.28279">Paper</a><a href="https://arxiv.org/html/2608.28279v1">HTML &amp; case studies</a></div>
-          </div>
-        </article>
-        <article class="paper">
-          <a class="figure" href="https://harnessvln.netlify.app/" aria-label="Open the HarnessVLN project and robot demos">
-            <span>HarnessVLN</span>
-            <img src="https://harnessvln.netlify.app/assets/figures/teaser.png" alt="HarnessVLN overview with instruction-following and humanoid navigation examples" referrerpolicy="no-referrer" loading="lazy" width="420" height="278">
-          </a>
-          <div>
-            <p class="meta">arXiv preprint · 2026</p>
-            <h3><a href="https://arxiv.org/abs/2609.15195">HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness</a></h3>
-            <p class="authors">Yang Chen, Lirong Che, <strong>Zhenyu Huang</strong>, Wenbo Fu, Chuang Wang, Xu Cao, Daqi Liu, Yuzhe Yang, Jian Su, Lan-Zhe Guo</p>
-            <p class="paper-summary">A common tool interface validates plans against spatial evidence and execution feedback across navigation tasks.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2609.15195">Paper</a><a href="https://harnessvln.netlify.app/">Project &amp; demos</a></div>
-          </div>
-        </article>
-        <article class="paper">
-          <a class="figure" href="https://arxiv.org/abs/2610.33487" aria-label="Read the ReSight paper"><span>ReSight</span></a>
-          <div>
-            <p class="meta">arXiv preprint · 2026</p>
-            <h3><a href="https://arxiv.org/abs/2610.33487">ReSight: Task-Driven Self-Improving Memory for Embodied Agents</a></h3>
-            <p class="authors">Lirong Che, Yang Chen, Yimeng Su, Daqi Liu, <strong>Zhenyu Huang</strong>, Jiong Wang, Yuzhe Yang, Xu Cao, Chuang Wang, Jian Su, Xueqian Wang</p>
-            <p class="paper-summary">An embodied agent turns past observations into reusable memory tools and skills as new tasks demand them.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2610.33487">Paper</a></div>
-          </div>
-        </article>
-        <article class="paper">
-          <a class="figure" href="https://agibotgeneral.github.io/life-site/" aria-label="Open the LIFE project"><span>LIFE</span></a>
-          <div>
-            <p class="meta">arXiv preprint · 2026</p>
-            <h3><a href="https://arxiv.org/abs/2611.00180">Learning to Live: A Step Toward Lifelong Embodied Intelligence</a></h3>
-            <p class="authors">Lirong Che, Peidong Wang, Yimeng Su, Jiong Wang, Yang Chen, Wenbo Fu, <strong>Zhenyu Huang</strong>, Tiancheng Xu, Yuzhe Yang, Dongli Xie, Xu Cao, Chuang Wang, Daqi Liu, Jian Su</p>
-            <p class="paper-summary">LIFE studies how a robot can observe continuously, retain relevant evidence, and develop new capabilities from experience.</p>
-            <div class="paper-links"><a href="https://arxiv.org/abs/2611.00180">Paper</a><a href="https://agibotgeneral.github.io/life-site/">Project</a><a href="https://github.com/AgibotTech/LIFE">Code</a></div>
-          </div>
-        </article>
+  <main class="shell layout">
+    <aside class="profile" aria-labelledby="name">
+      <h1 id="name" data-cn="黄振宇">Zhenyu Huang</h1>
+      <p class="secondary-name" lang="zh-CN" data-cn="Zhenyu Huang">黄振宇</p>
+      <h2 data-cn="南京大学">Nanjing University</h2>
+      <p class="degree" data-cn="智能科学与技术专业 · 本科">Undergraduate in Intelligence Science and Technology</p>
+      <p class="class" data-cn="2024 级 · 2028 届">2024 cohort · Class of 2028</p>
+      <div class="links">
+        <a href="https://github.com/CerfH">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=9maMU1cAAAAJ" data-cn="Google 学术">Google Scholar</a>
       </div>
-    </section>
+    </aside>
 
-    <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research experience</h2>
-      <div>
-        <article class="entry">
-          <h3>Embodied navigation</h3>
-          <p>I worked on instance matching, frontier selection, trajectory memory, and evaluation for STEGNav. For HarnessVLN, I contributed to framework design and experiments across instruction-following and object-goal navigation.</p>
-        </article>
-        <article class="entry">
-          <h3>Memory for lifelong embodied agents</h3>
-          <p>I contributed to ReSight’s work on reusable memory and to real-robot experiments and demo validation for LIFE.</p>
-        </article>
-      </div>
-    </section>
+    <div class="content">
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title" data-cn="研究方向">Research interests</h2>
+        <p data-cn="我主要研究具身智能，关注机器人如何在陌生环境中导航，以及如何积累长期记忆、将过去的经验用到新任务中。">I work on embodied AI, with a focus on how robots navigate unfamiliar environments and reuse past experience across tasks through long-term memory.</p>
+      </section>
 
-    <section id="internships" aria-labelledby="internships-title">
-      <h2 id="internships-title">Internships</h2>
-      <div>
-        <article class="entry">
-          <p class="meta">Sep 2026 – Present</p>
-          <h3>AGIBOT</h3>
-          <p>Embodied Agent Algorithm Intern</p>
-          <p>Worked on long-range outdoor navigation, agent tools for routing and monitoring, and real-robot testing on the AGIBOT A3 Ultra.</p>
-        </article>
-        <article class="entry">
-          <p class="meta">Oct 2025 – Present</p>
-          <h3>Nanjing University · LAMDA12</h3>
-          <p>Research Intern · <a href="https://www.lamda.nju.edu.cn/guolz/">Prof. Lan-Zhe Guo’s group</a></p>
-        </article>
-      </div>
-    </section>
+      <section class="publications" id="publications" aria-labelledby="papers-title">
+        <div class="section-title">
+          <h2 id="papers-title" data-cn="论文">Publications</h2>
+          <div class="toggle" role="group" aria-label="Filter publications" data-cn-label="筛选论文" id="publication-filter" hidden>
+            <button type="button" data-filter="selected" data-cn="精选" aria-controls="paper-list" aria-pressed="true">Selected</button>
+            <button type="button" data-filter="all" data-cn="全部" aria-controls="paper-list" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <p class="equal"><sup>*</sup> <span data-cn="共同第一作者">Equal contribution (co-first authors).</span></p>
 
-    <section id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education</h2>
-      <div>
-        <article class="entry">
-          <p class="meta">Sep 2024 – Jun 2028 (expected)</p>
-          <h3>Nanjing University</h3>
-          <p>Undergraduate in Intelligence Science and Technology</p>
+        <div id="paper-list">
+          <article class="paper" data-selected>
+            <a class="thumbnail" href="https://arxiv.org/html/2608.28279v1/framework.png">
+              <img src="./assets/stegnav.webp" alt="STEGNav method overview showing spatial graphs and trajectory memory" data-cn-alt="STEGNav 方法总览，包含空间图和轨迹记忆">
+            </a>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2608.28279">STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation</a></h3>
+              <p class="authors">Yang Chen<sup>*</sup>, <strong>Zhenyu Huang<sup>*</sup></strong>, Wenbo Fu, Danyang Peng, Shi-Yu Tian, Kun-Yang Yu, Lan-Zhe Guo</p>
+              <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
+              <p class="paper-summary" data-cn="用时空事件图统一表示物体、探索边界和历史轨迹，让机器人在连续导航任务中复用经验。">A spatio-temporal event graph connects objects, exploration frontiers, and past trajectories so robots can reuse experience across navigation tasks.</p>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2608.28279" data-cn="论文">Paper</a>
+                <a href="https://arxiv.org/html/2608.28279v1" data-cn="全文">Full text</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="paper" data-selected>
+            <a class="thumbnail photo" href="https://agibot-harnessvln.netlify.app/#deployment">
+              <img src="./assets/harnessvln.webp" alt="AgiBot humanoid during the HarnessVLN navigation experiment" data-cn-alt="HarnessVLN 真机导航实验中的智元人形机器人">
+            </a>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2609.15195">HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness</a></h3>
+              <p class="authors">Yang Chen, Lirong Che, <strong>Zhenyu Huang</strong>, Wenbo Fu, Chuang Wang, Xu Cao, Daqi Liu, Yuzhe Yang, Jian Su, Lan-Zhe Guo</p>
+              <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
+              <p class="paper-summary" data-cn="用统一的工具接口组织免训练具身导航，将语言指令和物体目标导航部署到真实人形机器人上。">A unified agent harness supports training-free instruction following and object-goal navigation in simulation and on a humanoid robot.</p>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2609.15195" data-cn="论文">Paper</a>
+                <a href="https://agibot-harnessvln.netlify.app/" data-cn="项目与演示">Project &amp; demos</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="paper">
+            <a class="thumbnail" href="https://arxiv.org/html/2610.33487v1/fig00.png">
+              <img src="./assets/resight.webp" alt="ReSight overview showing visual memory benchmarks and real robot patrols" data-cn-alt="ReSight 方法总览，包含视觉记忆评测和真机巡检" loading="lazy">
+            </a>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2610.33487">ReSight: Task-Driven Self-Improving Memory for Embodied Agents</a></h3>
+              <p class="authors">Lirong Che, Yang Chen, Yimeng Su, Daqi Liu, <strong>Zhenyu Huang</strong>, Jiong Wang, Yuzhe Yang, Xu Cao, Chuang Wang, Jian Su, Xueqian Wang</p>
+              <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
+              <p class="paper-summary" data-cn="从历史观测中构建可复用的记忆工具，让具身智能体应对原有工具无法解决的新任务。">An embodied agent builds reusable memory tools from past observations when a task exceeds its existing capabilities.</p>
+              <div class="links"><a href="https://arxiv.org/abs/2610.33487" data-cn="论文">Paper</a></div>
+            </div>
+          </article>
+
+          <article class="paper">
+            <a class="thumbnail photo" href="https://agibotgeneral.github.io/life-site/">
+              <img src="./assets/life.webp" alt="LIFE robot interacting with objects in an everyday indoor environment" data-cn-alt="LIFE 机器人在日常室内环境中的交互演示" loading="lazy">
+            </a>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2611.00180">Learning to Live: A Step Toward Lifelong Embodied Intelligence</a></h3>
+              <p class="authors">Lirong Che, Peidong Wang, Yimeng Su, Jiong Wang, Yang Chen, Wenbo Fu, <strong>Zhenyu Huang</strong>, Tiancheng Xu, Yuzhe Yang, Dongli Xie, Xu Cao, Chuang Wang, Daqi Liu, Jian Su</p>
+              <p class="venue" data-cn="arXiv 技术报告 · 2026">arXiv technical report · 2026</p>
+              <p class="paper-summary" data-cn="探索机器人如何在真实环境中持续观察、选择性地记忆，并积累可复用的能力。">LIFE studies how robots continuously observe, selectively remember, and develop reusable capabilities from experience.</p>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2611.00180" data-cn="论文">Paper</a>
+                <a href="https://agibotgeneral.github.io/life-site/" data-cn="项目">Project</a>
+                <a href="https://github.com/AgibotTech/LIFE" data-cn="代码">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="paper">
+            <a class="thumbnail" href="https://arxiv.org/html/2602.18600v5/Figures/fig_1.png">
+              <img src="./assets/maptab.webp" alt="MapTab benchmark overview with metro and travel map examples" data-cn-alt="MapTab 基准总览，展示地铁图和旅游地图任务" loading="lazy">
+            </a>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2602.18600">MapTab: A Diagnostic Benchmark for Long-Horizon Multi-Criteria Multimodal Reasoning on Heterogeneous Topological Graphs</a></h3>
+              <p class="authors">Ziqiao Shang, Lingyue Ge, Zian Xu, Zi-Jian Cheng, Shi-Yu Tian, <strong>Zhenyu Huang</strong>, Wenbo Fu, Weiming Wu, Yang Chen, Xiangwen Zhang, Yulan Hu, Bin Liu, Lan-Zhe Guo</p>
+              <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
+              <p class="paper-summary" data-cn="结合地图图像和结构化属性表，评测多模态模型在多约束条件下的路线规划能力。">A benchmark for multi-criteria route planning that requires reasoning across map images and structured tables.</p>
+              <div class="links">
+                <a href="https://arxiv.org/abs/2602.18600" data-cn="论文">Paper</a>
+                <a href="https://github.com/Ziqiao-Shang/MapTab" data-cn="代码">Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="experience" id="internships" aria-labelledby="internships-title">
+        <h2 id="internships-title" data-cn="实习经历">Internships</h2>
+        <article class="internship">
+          <div>
+            <h3 data-cn="智元机器人（AGIBOT）">AGIBOT</h3>
+            <p data-cn="具身 Agent 算法实习生">Embodied Agent Algorithm Intern</p>
+          </div>
+          <time datetime="2026-09" data-cn="2026.09 至今">Sep 2026 – Present</time>
         </article>
-      </div>
-    </section>
+        <article class="internship">
+          <div>
+            <h3 data-cn="南京大学 · LAMDA12">Nanjing University · LAMDA12</h3>
+            <p><span data-cn="科研实习生 · ">Research Intern · </span><a href="https://www.lamda.nju.edu.cn/guolz/" data-cn="郭兰哲老师课题组">Prof. Lan-Zhe Guo’s group</a></p>
+          </div>
+          <time datetime="2025-10" data-cn="2025.10 至今">Oct 2025 – Present</time>
+        </article>
+      </section>
+    </div>
   </main>
-  <footer><div class="wrap"><a href="#top">Back to top</a></div></footer>
+
   <script>
     const root = document.documentElement;
-    const button = document.querySelector('#theme');
-    const prefersDark = matchMedia('(prefers-color-scheme: dark)');
-
-    function updateThemeButton() {
-      const dark = root.dataset.theme === 'dark' || (!root.dataset.theme && prefersDark.matches);
-      button.textContent = dark ? 'Light mode' : 'Dark mode';
-      return dark;
-    }
-
-    try {
-      const stored = localStorage.getItem('homepage-theme');
-      if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
-    } catch {}
-
-    button.addEventListener('click', () => {
-      root.dataset.theme = updateThemeButton() ? 'light' : 'dark';
-      updateThemeButton();
-      try { localStorage.setItem('homepage-theme', root.dataset.theme); } catch {}
+    const secondaryName = document.querySelector('.secondary-name');
+    const languageButtons = [...document.querySelectorAll('[data-language]')];
+    const filterButtons = [...document.querySelectorAll('[data-filter]')];
+    const papers = [...document.querySelectorAll('.paper')];
+    const translations = [...document.querySelectorAll('[data-cn], [data-cn-alt], [data-cn-label]')].map(element => {
+      if (element.hasAttribute('data-cn-alt')) {
+        return { element, attribute: 'alt', english: element.alt, chinese: element.dataset.cnAlt };
+      }
+      if (element.hasAttribute('data-cn-label')) {
+        return { element, attribute: 'aria-label', english: element.getAttribute('aria-label'), chinese: element.dataset.cnLabel };
+      }
+      return { element, english: element.textContent, chinese: element.dataset.cn };
     });
 
-    prefersDark.addEventListener('change', updateThemeButton);
-    updateThemeButton();
-    button.hidden = false;
-
-    for (const image of document.querySelectorAll('.figure img')) {
-      const showFallback = () => { image.hidden = true; };
-      image.addEventListener('error', showFallback);
-      if (image.complete && image.naturalWidth === 0) showFallback();
+    function readLocation() {
+      const params = new URLSearchParams(location.search);
+      return {
+        language: params.get('lang') === 'zh' ? 'zh-CN' : 'en',
+        view: params.get('papers') === 'all' ? 'all' : 'selected'
+      };
     }
+
+    let state = readLocation();
+    function render() {
+      const isChinese = state.language === 'zh-CN';
+      root.lang = state.language;
+      secondaryName.lang = isChinese ? 'en' : 'zh-CN';
+      document.title = isChinese ? '黄振宇 · 南京大学' : 'Zhenyu Huang · Nanjing University';
+      for (const { element, attribute, english, chinese } of translations) {
+        const text = isChinese ? chinese : english;
+        if (attribute) element.setAttribute(attribute, text);
+        else element.textContent = text;
+      }
+      for (const button of languageButtons) button.setAttribute('aria-pressed', button.dataset.language === state.language);
+      for (const button of filterButtons) button.setAttribute('aria-pressed', button.dataset.filter === state.view);
+      for (const paper of papers) paper.hidden = state.view === 'selected' && !paper.hasAttribute('data-selected');
+    }
+
+    function storeLocation() {
+      const url = new URL(location.href);
+      if (state.language === 'zh-CN') url.searchParams.set('lang', 'zh');
+      else url.searchParams.delete('lang');
+      if (state.view === 'all') url.searchParams.set('papers', 'all');
+      else url.searchParams.delete('papers');
+      history.replaceState(null, '', url);
+    }
+
+    for (const button of languageButtons) {
+      button.addEventListener('click', () => {
+        state.language = button.dataset.language;
+        render();
+        storeLocation();
+      });
+    }
+    for (const button of filterButtons) {
+      button.addEventListener('click', () => {
+        state.view = button.dataset.filter;
+        render();
+        storeLocation();
+      });
+    }
+    window.addEventListener('popstate', () => {
+      state = readLocation();
+      render();
+    });
+    render();
+    document.querySelector('#language').hidden = false;
+    document.querySelector('#publication-filter').hidden = false;
   </script>
 </body>
 </html>
