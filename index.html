@@ -25,8 +25,7 @@
     h1, h2, h3, p { margin: 0; }
     .shell { width: min(72rem, calc(100% - 4.5rem)); margin-inline: auto; }
     .bar { border-bottom: 1px solid var(--line); }
-    .bar-inner { min-height: 4rem; display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
-    .home { color: var(--ink); font-size: .94rem; font-weight: 700; text-decoration: none; }
+    .bar-inner { min-height: 4rem; display: flex; justify-content: flex-end; align-items: center; gap: .75rem; }
     .bar-links, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
     .bar-links > a { color: var(--muted); font-size: .875rem; text-decoration: none; }
     .bar-links > a:hover { text-decoration: underline; }
@@ -37,6 +36,8 @@
     .toggle button[aria-pressed="true"] { background: var(--blue); color: white; }
     .layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3.3fr); gap: clamp(2.5rem, 5vw, 5rem); padding-block: clamp(2.25rem, 5vw, 4.3rem) 4rem; }
     .profile { align-self: start; padding-block: .15rem 1rem; }
+    .profile-photo { width: 9.25rem; aspect-ratio: 4 / 5; position: relative; overflow: hidden; margin: 0 0 1rem; border-radius: .55rem; background: var(--wash); }
+    .profile-photo img { display: block; position: absolute; top: -19%; left: -41%; width: 180%; max-width: none; height: auto; }
     .profile h1 { font-size: clamp(1.85rem, 3.2vw, 2.65rem); font-weight: 760; letter-spacing: -.05em; line-height: 1.08; }
     .secondary-name { margin-top: .4rem; color: var(--muted); font-size: 1rem; }
     .profile h2 { margin-top: 1.5rem; font-size: 1rem; line-height: 1.4; }
@@ -73,7 +74,9 @@
     @media (max-width: 48rem) {
       .shell { width: calc(100% - 2.5rem); }
       .layout { grid-template-columns: 1fr; gap: 1.6rem; }
-      .profile { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+      .profile { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+      .profile > :not(.profile-photo) { grid-column: 1; }
+      .profile-photo { grid-column: 2; grid-row: 1 / 6; margin: 0; width: clamp(5.25rem, 18vw, 7rem); }
       .profile h2 { margin-top: .85rem; }
       .degree { max-width: none; }
     }
@@ -91,7 +94,6 @@
 <body>
   <header class="bar" id="top">
     <div class="shell bar-inner">
-      <a class="home" href="#top" data-cn="黄振宇的个人主页">Zhenyu Huang</a>
       <div class="bar-links">
         <a href="#publications" data-cn="论文">Publications</a>
         <a href="#internships" data-cn="实习">Internships</a>
@@ -105,6 +107,9 @@
 
   <main class="shell layout">
     <aside class="profile" aria-labelledby="name">
+      <figure class="profile-photo">
+        <img src="./assets/profile.webp" alt="Zhenyu Huang on a mountain trail" data-cn-alt="黄振宇在登山途中" width="760" height="722">
+      </figure>
       <h1 id="name" data-cn="黄振宇">Zhenyu Huang</h1>
       <p class="secondary-name" lang="zh-CN" data-cn="Zhenyu Huang">黄振宇</p>
       <h2 data-cn="南京大学">Nanjing University</h2>
