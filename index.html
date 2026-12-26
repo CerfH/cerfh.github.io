@@ -145,10 +145,12 @@
       }
       .toggle button:active { transform: scale(.96); }
       .profile .links a:active, .paper .links a:active { transform: translateY(1px); }
-      .item-arriving { animation: item-enter 280ms ease-out; }
-      @keyframes item-enter {
-        from { opacity: .72; transform: translateY(5px); }
-        to { opacity: 1; transform: translateY(0); }
+      .paper > *, .internship > * {
+        transition: opacity 220ms ease-out, transform 220ms ease-out;
+      }
+      .item-leaving > * {
+        opacity: .83;
+        transform: translateY(4px);
       }
     }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -441,11 +443,12 @@
     render();
     typeIntro();
     if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const visibleFraction = .22;
       const entryObserver = new IntersectionObserver((entries) => {
         for (const entry of entries) {
-          entry.target.classList.toggle('item-arriving', entry.isIntersecting);
+          entry.target.classList.toggle('item-leaving', entry.intersectionRatio < visibleFraction);
         }
-      }, { threshold: .12 });
+      }, { threshold: visibleFraction });
       for (const item of document.querySelectorAll('.paper, .internship')) entryObserver.observe(item);
     }
     document.querySelector('#language').hidden = false;
