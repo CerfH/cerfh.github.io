@@ -146,11 +146,11 @@
       .toggle button:active { transform: scale(.96); }
       .profile .links a:active, .paper .links a:active { transform: translateY(1px); }
       .paper > *, .internship > * {
-        transition: opacity 220ms ease-out, transform 220ms ease-out;
+        transition: opacity 270ms ease-out, transform 270ms ease-out;
       }
       .item-leaving > * {
-        opacity: .83;
-        transform: translateY(4px);
+        opacity: .58;
+        transform: translateY(10px);
       }
     }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -220,7 +220,7 @@
       <div id="paper-list">
         <article class="paper" data-selected>
           <div class="thumbnail">
-            <img src="./assets/stegnav.webp" alt="STEGNav method overview showing spatial graphs and trajectory memory" data-cn-alt="STEGNav 方法总览，包含空间图和轨迹记忆">
+            <img decoding="async" src="./assets/stegnav.webp" alt="STEGNav method overview showing spatial graphs and trajectory memory" data-cn-alt="STEGNav 方法总览，包含空间图和轨迹记忆">
           </div>
           <div>
             <h3 lang="en">STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation</h3>
@@ -233,7 +233,7 @@
 
         <article class="paper" data-selected>
           <div class="thumbnail">
-            <img src="./assets/harnessvln.webp" alt="HarnessVLN real-world navigation trajectories and humanoid robot experiments" data-cn-alt="HarnessVLN 人形机器人实验的真机导航轨迹">
+            <img decoding="async" loading="lazy" src="./assets/harnessvln.webp" alt="HarnessVLN real-world navigation trajectories and humanoid robot experiments" data-cn-alt="HarnessVLN 人形机器人实验的真机导航轨迹">
           </div>
           <div>
             <h3 lang="en">HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness</h3>
@@ -250,7 +250,7 @@
 
         <article class="paper">
           <div class="thumbnail">
-            <img src="./assets/resight.webp" alt="ReSight overview showing visual memory benchmarks and real robot patrols" data-cn-alt="ReSight 方法总览，包含视觉记忆评测和真机巡检" loading="lazy">
+            <img decoding="async" src="./assets/resight.webp" alt="ReSight overview showing visual memory benchmarks and real robot patrols" data-cn-alt="ReSight 方法总览，包含视觉记忆评测和真机巡检" loading="lazy">
           </div>
           <div>
             <h3 lang="en">ReSight: Task-Driven Self-Improving Memory for Embodied Agents</h3>
@@ -263,7 +263,7 @@
 
         <article class="paper">
           <div class="thumbnail photo">
-            <img src="./assets/life.webp" alt="LIFE robot interacting with objects in an everyday indoor environment" data-cn-alt="LIFE 机器人在日常室内环境中的交互演示" loading="lazy">
+            <img decoding="async" src="./assets/life.webp" alt="LIFE robot interacting with objects in an everyday indoor environment" data-cn-alt="LIFE 机器人在日常室内环境中的交互演示" loading="lazy">
           </div>
           <div>
             <h3 lang="en">Learning to Live: A Step Toward Lifelong Embodied Intelligence</h3>
@@ -280,7 +280,7 @@
 
         <article class="paper">
           <div class="thumbnail">
-            <img src="./assets/maptab.webp" alt="MapTab benchmark overview with metro and travel map examples" data-cn-alt="MapTab 基准总览，展示地铁图和旅游地图任务" loading="lazy">
+            <img decoding="async" src="./assets/maptab.webp" alt="MapTab benchmark overview with metro and travel map examples" data-cn-alt="MapTab 基准总览，展示地铁图和旅游地图任务" loading="lazy">
           </div>
           <div>
             <h3 lang="en">MapTab: A Diagnostic Benchmark for Long-Horizon Multi-Criteria Multimodal Reasoning on Heterogeneous Topological Graphs</h3>
@@ -302,7 +302,7 @@
         <h2 id="internships-title"><button class="section-heading-button" type="button" data-cn="实习经历">Internships</button></h2>
       </div>
       <article class="internship">
-        <div class="internship-logo"><img src="./assets/agibot-logo.webp" alt="" width="160" height="72"></div>
+        <div class="internship-logo"><img decoding="async" src="./assets/agibot-logo.webp" alt="" width="160" height="72"></div>
         <div>
           <h3 lang="en">AGIBOT</h3>
           <p data-cn="具身agent算法实习生">Embodied Agent Algorithm Intern</p>
@@ -310,7 +310,7 @@
         <time datetime="2026-09" data-cn="2026.09 至今">Sep 2026 – Present</time>
       </article>
       <article class="internship">
-        <div class="internship-logo"><img src="./assets/lamda-logo.webp" alt="" width="160" height="72"></div>
+        <div class="internship-logo"><img decoding="async" src="./assets/lamda-logo.webp" alt="" width="160" height="72"></div>
         <div>
           <h3 data-cn="南京大学 · LAMDA12">Nanjing University · LAMDA12</h3>
           <p><span data-cn="科研实习生 · ">Research Intern · </span><a href="https://www.lamda.nju.edu.cn/guolz/" data-cn="郭兰哲老师课题组">Prof. Lan-Zhe Guo’s group</a></p>
@@ -350,7 +350,7 @@
     }
 
     let state = readLocation();
-    function render() {
+    function renderLanguage() {
       const isChinese = state.language === 'zh-CN';
       root.lang = state.language;
       secondaryName.hidden = !isChinese;
@@ -362,6 +362,9 @@
         else element.textContent = text;
       }
       for (const button of languageButtons) button.setAttribute('aria-pressed', button.dataset.language === state.language);
+    }
+
+    function renderPapers() {
       for (const button of filterButtons) button.setAttribute('aria-pressed', button.dataset.filter === state.view);
       for (const paper of papers) paper.hidden = state.view === 'selected' && !paper.hasAttribute('data-selected');
     }
@@ -375,9 +378,9 @@
       history.replaceState(null, '', url);
     }
 
-    let typingFrame;
+    let typingTimer;
     function finishIntro() {
-      cancelAnimationFrame(typingFrame);
+      clearTimeout(typingTimer);
       introTyping.hidden = true;
       intro.classList.remove('is-typing');
     }
@@ -387,35 +390,44 @@
 
       const characters = Array.from(introCopy.textContent);
       const duration = state.language === 'zh-CN' ? 2800 : 3800;
+      const interval = duration / characters.length;
       const start = performance.now();
+      const text = document.createTextNode('');
+      let shown = 0;
+      introOutput.replaceChildren(text);
       introTyping.hidden = false;
       intro.classList.add('is-typing');
 
-      function typeFrame(time) {
-        const fraction = Math.min((time - start) / duration, 1);
-        if (fraction === 1) {
+      function typeNext() {
+        const elapsed = performance.now() - start;
+        const count = Math.min(characters.length, Math.floor(elapsed / interval));
+        if (count === characters.length) {
           finishIntro();
           return;
         }
-        introOutput.textContent = characters.slice(0, Math.floor(fraction * characters.length)).join('');
-        typingFrame = requestAnimationFrame(typeFrame);
+        if (count > shown) {
+          text.appendData(characters.slice(shown, count).join(''));
+          shown = count;
+        }
+        const nextCharacter = start + (shown + 1) * interval;
+        typingTimer = setTimeout(typeNext, Math.max(1, nextCharacter - performance.now()));
       }
 
-      typingFrame = requestAnimationFrame(typeFrame);
+      typingTimer = setTimeout(typeNext, interval);
     }
 
     for (const button of languageButtons) {
       button.addEventListener('click', () => {
         finishIntro();
         state.language = button.dataset.language;
-        render();
+        renderLanguage();
         storeLocation();
       });
     }
     for (const button of filterButtons) {
       button.addEventListener('click', () => {
         state.view = button.dataset.filter;
-        render();
+        renderPapers();
         storeLocation();
       });
     }
@@ -435,15 +447,17 @@
     window.addEventListener('popstate', () => {
       finishIntro();
       state = readLocation();
-      render();
+      renderLanguage();
+      renderPapers();
     });
     reducedMotion.addEventListener('change', event => {
       if (event.matches) finishIntro();
     });
-    render();
+    renderLanguage();
+    renderPapers();
     typeIntro();
     if ('IntersectionObserver' in window && !reducedMotion.matches) {
-      const visibleFraction = .22;
+      const visibleFraction = .32;
       const entryObserver = new IntersectionObserver((entries) => {
         for (const entry of entries) {
           entry.target.classList.toggle('item-leaving', entry.intersectionRatio < visibleFraction);
