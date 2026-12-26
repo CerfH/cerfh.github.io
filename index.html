@@ -9,48 +9,103 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #152135;
-      --muted: #526174;
-      --blue: #19488c;
-      --line: #dce4ee;
-      --wash: #eef3f9;
-      --paper: #ffffff;
+      --ink: #202c2a;
+      --muted: #54615b;
+      --accent: #235e53;
+      --line: #dce5dc;
+      --wash: #eaf0e9;
+      --paper: #fbfcfa;
+      --surface: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     body { margin: 0; background: var(--paper); color: var(--ink); font-size: 1rem; line-height: 1.6; }
-    a { color: var(--blue); text-underline-offset: .2em; }
-    a:focus-visible, button:focus-visible { outline: .15rem solid var(--blue); outline-offset: .18rem; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible, button:focus-visible { outline: .15rem solid var(--accent); outline-offset: .18rem; }
     h1, h2, h3, p { margin: 0; }
     .shell { width: min(72rem, calc(100% - 4.5rem)); margin-inline: auto; }
-    .bar { border-bottom: 1px solid var(--line); }
+    .bar { border-bottom: 1px solid var(--line); background: var(--surface); }
     .bar-inner { min-height: 4rem; display: flex; justify-content: flex-end; align-items: center; gap: .75rem; }
     .bar-links, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
     .bar-links > a { color: var(--muted); font-size: .875rem; text-decoration: none; }
-    .bar-links > a:hover { text-decoration: underline; }
-    .toggle { display: inline-flex; align-items: center; gap: .125rem; border: 1px solid var(--line); background: var(--wash); border-radius: .45rem; padding: .125rem; }
+    .bar-links > a:hover { color: var(--accent); text-decoration: underline; }
+    .toggle { display: inline-flex; align-items: center; gap: .125rem; border: 1px solid var(--line); background: var(--wash); border-radius: .65rem; padding: .17rem; }
     button { appearance: none; font: inherit; }
-    .toggle button { border: 0; border-radius: .3rem; padding: .3rem .62rem; min-height: 2rem; color: var(--muted); background: transparent; cursor: pointer; font-size: .84rem; font-weight: 650; }
-    .toggle button:hover { color: var(--blue); }
-    .toggle button[aria-pressed="true"] { background: var(--blue); color: white; }
-    .layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3.3fr); gap: clamp(2.5rem, 5vw, 5rem); padding-block: clamp(2.25rem, 5vw, 4.3rem) 4rem; }
-    .profile { align-self: start; padding-block: .15rem 1rem; }
-    .profile h1 { font-size: clamp(1.85rem, 3.2vw, 2.65rem); font-weight: 760; letter-spacing: -.05em; line-height: 1.08; }
-    .secondary-name { margin-top: .4rem; color: var(--muted); font-size: 1rem; }
-    .profile h2 { margin-top: 1.5rem; font-size: 1rem; line-height: 1.4; }
-    .degree { margin-top: .27rem; color: var(--muted); max-width: 24ch; font-size: .94rem; }
-    .class { margin-top: .45rem; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
-    .profile .links { margin-top: .95rem; font-size: .9rem; }
+    .toggle button { border: 0; border-radius: .45rem; padding: .3rem .65rem; min-height: 2rem; color: var(--muted); background: transparent; cursor: pointer; font-size: .84rem; font-weight: 650; }
+    .toggle button:hover { color: var(--accent); }
+    .toggle button[aria-pressed="true"] { background: var(--accent); color: white; }
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(15rem, 23vw, 17.5rem) minmax(0, 1fr);
+      gap: clamp(2rem, 4.8vw, 4.2rem);
+      padding-block: clamp(2rem, 5vw, 4rem) 4rem;
+    }
+    .profile {
+      align-self: start;
+      min-width: 0;
+      padding: clamp(1.35rem, 2.4vw, 1.8rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: linear-gradient(155deg, #eaf0e8, #f3f6f0);
+    }
+    .profile::before {
+      content: "";
+      display: block;
+      width: 2rem;
+      height: .2rem;
+      margin-bottom: 1rem;
+      border-radius: 1rem;
+      background: var(--accent);
+    }
+    .profile h1 {
+      max-inline-size: 8ch;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.65rem, 4vw, 3.15rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+    .secondary-name { margin-top: .65rem; color: var(--muted); font-size: 1rem; }
+    .affiliation { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #cdd9cf; }
+    .affiliation h2 { font-size: 1rem; line-height: 1.4; }
+    .degree { margin-top: .32rem; font-size: .91rem; line-height: 1.45; }
+    .class { margin-top: .62rem; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+    .profile .links { gap: .45rem; margin-top: 1rem; }
+    .profile .links a {
+      padding: .32rem .62rem;
+      border: 1px solid #cdd9cf;
+      border-radius: .45rem;
+      background: var(--surface);
+      font-size: .83rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .profile .links a:hover { border-color: var(--accent); text-decoration: underline; }
     .content { min-width: 0; }
     .about h2, .section-title h2, .experience h2 { font-weight: 730; font-size: clamp(1.35rem, 3vw, 1.75rem); letter-spacing: -.022em; line-height: 1.25; }
-    .about p { max-width: 65ch; margin-top: .55rem; }
-    .publications { margin-top: 2.05rem; }
-    .section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
+    .about p { max-width: 65ch; margin-top: .65rem; color: var(--muted); line-height: 1.75; }
+    .publications { margin-top: 2.3rem; }
+    .section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
+    .section-heading-button {
+      display: inline-block;
+      margin-inline-start: -.35rem;
+      padding: .13rem .35rem;
+      border: 0;
+      border-radius: .4rem;
+      color: inherit;
+      background: none;
+      cursor: pointer;
+      text-align: start;
+    }
+    .section-heading-button:hover, .section-heading-button:active {
+      color: var(--accent);
+      background: var(--wash);
+    }
     .equal { color: var(--muted); font-size: .85rem; margin-top: .65rem; }
-    .equal sup, .authors sup { color: var(--blue); font-weight: 750; }
+    .equal sup, .authors sup { color: var(--accent); font-weight: 750; }
     .paper { display: grid; grid-template-columns: minmax(10.5rem, 30%) minmax(0, 1fr); align-items: start; gap: 1.2rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
-    .thumbnail { aspect-ratio: 1.65; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: .45rem; background: #f4f7fb; }
+    .thumbnail { aspect-ratio: 1.65; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); }
     .thumbnail img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
     .thumbnail.photo img { object-fit: cover; }
     .paper h3 { font-size: 1rem; font-weight: 730; line-height: 1.35; }
@@ -58,7 +113,8 @@
     .authors strong { color: var(--ink); }
     .venue { font-weight: 600; }
     .paper-summary { font-size: .9rem; line-height: 1.5; margin-top: .35rem; }
-    .paper .links { margin-top: .38rem; font-size: .84rem; }
+    .paper .links { gap: .25rem .8rem; margin-top: .5rem; font-size: .86rem; }
+    .paper .links a:hover { text-decoration-thickness: .12em; }
     .experience { margin-top: 1.8rem; }
     .internship { display: grid; grid-template-columns: 5.7rem minmax(0, 1fr) auto; align-items: center; gap: .35rem 1rem; padding-block: .85rem; }
     .internship-logo { display: grid; place-items: center; width: 100%; height: 3.25rem; border: 1px solid var(--line); border-radius: .5rem; padding: .44rem; background: white; }
@@ -68,12 +124,21 @@
     .internship + .internship { border-top: 1px solid var(--line); }
     .internship h3 { font-size: .98rem; }
     .internship p, .internship time { font-size: .87rem; color: var(--muted); }
+    @media (prefers-reduced-motion: no-preference) {
+      .toggle button, .profile .links a, .section-heading-button {
+        transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+      }
+      .toggle button:active { transform: scale(.96); }
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .thumbnail img { transition: transform 240ms ease; }
+      .thumbnail:hover img { transform: scale(1.025); }
+    }
     @media (max-width: 48rem) {
       .shell { width: calc(100% - 2.5rem); }
       .layout { grid-template-columns: 1fr; gap: 1.6rem; }
-      .profile { padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
-      .profile h2 { margin-top: .85rem; }
-      .degree { max-width: none; }
+      .profile h1 { max-inline-size: none; font-size: clamp(2.4rem, 7vw, 3.1rem); }
+      .affiliation { margin-top: 1rem; padding-top: .85rem; }
     }
     @media (max-width: 31rem) {
       .shell { width: calc(100% - 2rem); }
@@ -102,12 +167,13 @@
 
   <main class="shell layout">
     <aside class="profile" aria-labelledby="name">
-
       <h1 id="name" lang="en">Zhenyu Huang</h1>
       <p class="secondary-name" lang="zh-CN" hidden>黄振宇</p>
-      <h2 data-cn="南京大学">Nanjing University</h2>
-      <p class="degree"><a id="school-link" href="https://is.nju.edu.cn/is_en/" data-cn="智能科学与技术学院">School of Intelligence Science and Technology</a></p>
-      <p class="class"><span data-cn="本科">Undergraduate</span> · 2024–2028</p>
+      <div class="affiliation">
+        <h2 data-cn="南京大学">Nanjing University</h2>
+        <p class="degree"><a id="school-link" href="https://is.nju.edu.cn/is_en/" data-cn="智能科学与技术学院">School of Intelligence Science and Technology</a></p>
+        <p class="class"><span data-cn="本科">Undergraduate</span> · 2024–2028</p>
+      </div>
       <div class="links">
         <a href="https://github.com/CerfH">GitHub</a>
         <a href="https://scholar.google.com/citations?user=9maMU1cAAAAJ" data-cn="Google 学术">Google Scholar</a>
@@ -122,7 +188,7 @@
 
       <section class="publications" id="publications" aria-labelledby="papers-title">
         <div class="section-title">
-          <h2 id="papers-title" data-cn="论文">Publications</h2>
+          <h2 id="papers-title"><button class="section-heading-button" type="button" data-cn="论文">Publications</button></h2>
           <div class="toggle" role="group" aria-label="Filter publications" data-cn-label="筛选论文" id="publication-filter" hidden>
             <button type="button" data-filter="selected" data-cn="精选" aria-controls="paper-list" aria-pressed="true">Selected</button>
             <button type="button" data-filter="all" data-cn="全部" aria-controls="paper-list" aria-pressed="false">All</button>
@@ -236,6 +302,8 @@
     const root = document.documentElement;
     const secondaryName = document.querySelector('.secondary-name');
     const languageButtons = [...document.querySelectorAll('[data-language]')];
+    const publicationHeading = document.querySelector('.section-heading-button');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const filterButtons = [...document.querySelectorAll('[data-filter]')];
     const papers = [...document.querySelectorAll('.paper')];
     const translations = [...document.querySelectorAll('[data-cn], [data-cn-alt], [data-cn-label]')].map(element => {
@@ -296,6 +364,17 @@
         storeLocation();
       });
     }
+    let headingAnimation;
+    publicationHeading.addEventListener('click', () => {
+      if (reducedMotion.matches) return;
+      headingAnimation?.cancel();
+      headingAnimation = publicationHeading.animate([
+        { transform: 'translateY(0) scale(1)', offset: 0 },
+        { transform: 'translateY(2px) scale(.97)', offset: .23 },
+        { transform: 'translateY(-3px) scale(1.02)', offset: .58 },
+        { transform: 'translateY(0) scale(1)', offset: 1 }
+      ], { duration: 350, easing: 'ease-in-out' });
+    });
     window.addEventListener('popstate', () => {
       state = readLocation();
       render();
