@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#fafafa">
   <meta name="description" content="Zhenyu Huang, Nanjing University undergraduate working on embodied navigation and lifelong embodied agents.">
   <title>Zhenyu Huang · Nanjing University</title>
   <link rel="canonical" href="https://cerfh.github.io/">
   <style>
     :root {
-      color-scheme: dark;
-      --ink: #f3f3f3;
-      --muted: #cbcbcb;
-      --accent: #eeeeee;
-      --accent-ink: #252525;
-      --line: #404040;
-      --wash: #1c1c1c;
-      --paper: #000000;
-      --surface: #111111;
-      --media-surface: #f5f5f5;
+      color-scheme: light;
+      --ink: #202020;
+      --muted: #575757;
+      --accent: #323232;
+      --accent-ink: #fff;
+      --line: #dedede;
+      --wash: #efefef;
+      --paper: #fafafa;
+      --media-surface: #fff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
     * { box-sizing: border-box; }
@@ -27,9 +26,9 @@
     a { color: var(--accent); text-underline-offset: .22em; }
     a:focus-visible, button:focus-visible { outline: .15rem solid var(--accent); outline-offset: .18rem; }
     h1, h2, h3, p { margin: 0; }
-    .shell { width: min(72rem, calc(100% - 4.5rem)); margin-inline: auto; }
+    .shell { width: min(51rem, calc(100% - 4rem)); margin-inline: auto; }
     .bar { border-bottom: 1px solid var(--line); background: var(--paper); }
-    .bar-inner { min-height: 4rem; display: flex; justify-content: flex-end; align-items: center; gap: .75rem; }
+    .bar-inner { min-height: 3.8rem; display: flex; justify-content: flex-end; align-items: center; gap: .75rem; }
     .bar-links, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; }
     .bar-links > a { color: var(--muted); font-size: .875rem; text-decoration: none; }
     .bar-links > a:hover { color: var(--accent); text-decoration: underline; }
@@ -38,48 +37,31 @@
     .toggle button { border: 0; border-radius: .45rem; padding: .3rem .65rem; min-height: 2rem; color: var(--muted); background: transparent; cursor: pointer; font-size: .84rem; font-weight: 650; }
     .toggle button:hover { color: var(--accent); }
     .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-    .layout {
-      display: grid;
-      grid-template-columns: clamp(15rem, 23vw, 17.5rem) minmax(0, 1fr);
-      gap: clamp(2rem, 4.8vw, 4.2rem);
-      padding-block: clamp(2rem, 5vw, 4rem) 4rem;
-    }
-    .profile {
-      align-self: start;
-      min-width: 0;
-      padding: clamp(1.35rem, 2.4vw, 1.8rem);
-      border: 1px solid var(--line);
-      border-radius: 1rem;
-      background: linear-gradient(155deg, #1a1a1a, var(--surface));
-    }
+    .layout { padding-block: clamp(2.3rem, 5vw, 4rem) 4rem; }
     .profile h1 {
-      max-inline-size: 8ch;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.65rem, 4vw, 3.15rem);
+      font-size: clamp(2.65rem, 7vw, 4rem);
       font-weight: 400;
       letter-spacing: -.045em;
-      line-height: .98;
+      line-height: 1.05;
     }
-    .secondary-name { margin-top: .65rem; color: var(--muted); font-size: 1rem; }
-    .affiliation { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-    .affiliation h2 { font-size: 1rem; line-height: 1.4; }
-    .degree { margin-top: .32rem; font-size: .91rem; line-height: 1.45; }
-    .class { margin-top: .62rem; color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
-    .profile .links { gap: .45rem; margin-top: 1rem; }
-    .profile .links a {
-      padding: .32rem .62rem;
-      border: 1px solid var(--line);
-      border-radius: .45rem;
-      background: var(--surface);
-      font-size: .83rem;
-      font-weight: 600;
-      text-decoration: none;
+    .secondary-name { margin-top: .35rem; color: var(--muted); font-size: 1rem; }
+    .affiliation { margin-top: 1.05rem; }
+    .affiliation h2 { font-size: 1.05rem; line-height: 1.4; }
+    .degree { margin-top: .2rem; font-size: .94rem; line-height: 1.5; }
+    .degree a { text-decoration-color: #999; }
+    .class { margin-top: .2rem; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .intro { max-width: 64ch; margin-top: 1.15rem; line-height: 1.7; }
+    .profile .links { margin-top: .75rem; font-size: .9rem; font-weight: 600; }
+    .profile .links a, .paper .links a { text-decoration-color: #999; }
+    .profile .links a:hover, .paper .links a:hover { text-decoration-color: currentColor; }
+    .section-title h2, .experience h2 {
+      font-size: clamp(1.4rem, 3vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.25;
     }
-    .profile .links a:hover { border-color: var(--accent); text-decoration: underline; }
-    .content { min-width: 0; }
-    .about h2, .section-title h2, .experience h2 { font-weight: 730; font-size: clamp(1.35rem, 3vw, 1.75rem); letter-spacing: -.022em; line-height: 1.25; }
-    .about p { max-width: 65ch; margin-top: .65rem; color: var(--muted); line-height: 1.75; }
-    .publications { margin-top: 2.3rem; }
+    .publications { margin-top: clamp(2.15rem, 5vw, 3rem); }
     .section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
     .section-heading-button {
       display: inline-block;
@@ -98,8 +80,8 @@
     }
     .equal { color: var(--muted); font-size: .85rem; margin-top: .65rem; }
     .equal sup, .authors sup { color: var(--accent); font-weight: 750; }
-    .paper { display: grid; grid-template-columns: minmax(10.5rem, 30%) minmax(0, 1fr); align-items: start; gap: 1.2rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
-    .thumbnail { aspect-ratio: 1.65; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: .6rem; background: var(--media-surface); }
+    .paper { display: grid; grid-template-columns: minmax(10rem, 26%) minmax(0, 1fr); align-items: start; gap: 1.2rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
+    .thumbnail { aspect-ratio: 1.65; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: .35rem; background: var(--media-surface); }
     .thumbnail img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
     .thumbnail.photo img { object-fit: cover; }
     .paper h3 { font-size: 1rem; font-weight: 730; line-height: 1.35; }
@@ -109,7 +91,7 @@
     .paper-summary { font-size: .9rem; line-height: 1.5; margin-top: .35rem; }
     .paper .links { gap: .25rem .8rem; margin-top: .5rem; font-size: .86rem; }
     .paper .links a:hover { text-decoration-thickness: .12em; }
-    .experience { margin-top: 1.8rem; }
+    .experience { margin-top: 2.4rem; }
     .internship { display: grid; grid-template-columns: 5.7rem minmax(0, 1fr) auto; align-items: center; gap: .35rem 1rem; padding-block: .85rem; }
     .internship-logo { display: grid; place-items: center; width: 100%; height: 3.25rem; border: 1px solid var(--line); border-radius: .5rem; padding: .44rem; background: var(--media-surface); }
     .internship-logo img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
@@ -119,7 +101,7 @@
     .internship h3 { font-size: .98rem; }
     .internship p, .internship time { font-size: .87rem; color: var(--muted); }
     @media (prefers-reduced-motion: no-preference) {
-      .toggle button, .profile .links a, .section-heading-button {
+      .toggle button, .section-heading-button {
         transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
       }
       .toggle button:active { transform: scale(.96); }
@@ -130,9 +112,6 @@
     }
     @media (max-width: 48rem) {
       .shell { width: calc(100% - 2.5rem); }
-      .layout { grid-template-columns: 1fr; gap: 1.6rem; }
-      .profile h1 { max-inline-size: none; font-size: clamp(2.4rem, 7vw, 3.1rem); }
-      .affiliation { margin-top: 1rem; padding-top: .85rem; }
     }
     @media (max-width: 31rem) {
       .shell { width: calc(100% - 2rem); }
@@ -160,7 +139,7 @@
   </header>
 
   <main class="shell layout">
-    <aside class="profile" aria-labelledby="name">
+    <section class="profile" aria-labelledby="name">
       <h1 id="name" lang="en">Zhenyu Huang</h1>
       <p class="secondary-name" lang="zh-CN" hidden>黄振宇</p>
       <div class="affiliation">
@@ -168,128 +147,122 @@
         <p class="degree"><a id="school-link" href="https://is.nju.edu.cn/is_en/" data-cn="智能科学与技术学院">School of Intelligence Science and Technology</a></p>
         <p class="class"><span data-cn="本科">Undergraduate</span> · 2024–2028</p>
       </div>
+      <p class="intro" data-cn="我主要研究具身智能，关注机器人如何在陌生环境中导航，以及如何积累长期记忆、将过去的经验用到新任务中。">I work on embodied AI, with a focus on how robots navigate unfamiliar environments and reuse past experience across tasks through long-term memory.</p>
       <div class="links">
         <a href="https://github.com/CerfH">GitHub</a>
         <a href="https://scholar.google.com/citations?user=9maMU1cAAAAJ" data-cn="Google 学术">Google Scholar</a>
       </div>
-    </aside>
+    </section>
 
-    <div class="content">
-      <section class="about" aria-labelledby="about-title">
-        <h2 id="about-title" data-cn="研究方向">Research interests</h2>
-        <p data-cn="我主要研究具身智能，关注机器人如何在陌生环境中导航，以及如何积累长期记忆、将过去的经验用到新任务中。">I work on embodied AI, with a focus on how robots navigate unfamiliar environments and reuse past experience across tasks through long-term memory.</p>
-      </section>
-
-      <section class="publications" id="publications" aria-labelledby="papers-title">
-        <div class="section-title">
-          <h2 id="papers-title"><button class="section-heading-button" type="button" data-cn="论文">Publications</button></h2>
-          <div class="toggle" role="group" aria-label="Filter publications" data-cn-label="筛选论文" id="publication-filter" hidden>
-            <button type="button" data-filter="selected" data-cn="精选" aria-controls="paper-list" aria-pressed="true">Selected</button>
-            <button type="button" data-filter="all" data-cn="全部" aria-controls="paper-list" aria-pressed="false">All</button>
-          </div>
+    <section class="publications" id="publications" aria-labelledby="papers-title">
+      <div class="section-title">
+        <h2 id="papers-title"><button class="section-heading-button" type="button" data-cn="论文">Publications</button></h2>
+        <div class="toggle" role="group" aria-label="Filter publications" data-cn-label="筛选论文" id="publication-filter" hidden>
+          <button type="button" data-filter="selected" data-cn="精选" aria-controls="paper-list" aria-pressed="true">Selected</button>
+          <button type="button" data-filter="all" data-cn="全部" aria-controls="paper-list" aria-pressed="false">All</button>
         </div>
-        <p class="equal"><sup>*</sup> <span data-cn="共同第一作者">Equal contribution (co-first authors).</span></p>
+      </div>
+      <p class="equal"><sup>*</sup> <span data-cn="共同第一作者">Equal contribution (co-first authors).</span></p>
 
-        <div id="paper-list">
-          <article class="paper" data-selected>
-            <div class="thumbnail">
-              <img src="./assets/stegnav.webp" alt="STEGNav method overview showing spatial graphs and trajectory memory" data-cn-alt="STEGNav 方法总览，包含空间图和轨迹记忆">
-            </div>
-            <div>
-              <h3 lang="en">STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation</h3>
-              <p class="authors" lang="en">Yang Chen<sup>*</sup>, <strong>Zhenyu Huang<sup>*</sup></strong>, Wenbo Fu, Danyang Peng, Shi-Yu Tian, Kun-Yang Yu, Lan-Zhe Guo</p>
-              <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
-              <p class="paper-summary" data-cn="用时空事件图统一表示物体、探索边界和历史轨迹，让机器人在连续导航任务中复用经验。">A spatio-temporal event graph connects objects, exploration frontiers, and past trajectories so robots can reuse experience across navigation tasks.</p>
-              <div class="links"><a href="https://arxiv.org/abs/2608.28279">arXiv</a></div>
-            </div>
-          </article>
+      <div id="paper-list">
+        <article class="paper" data-selected>
+          <div class="thumbnail">
+            <img src="./assets/stegnav.webp" alt="STEGNav method overview showing spatial graphs and trajectory memory" data-cn-alt="STEGNav 方法总览，包含空间图和轨迹记忆">
+          </div>
+          <div>
+            <h3 lang="en">STEGNav: Spatio-Temporal Event Graph Reasoning for Multimodal Lifelong Object Navigation</h3>
+            <p class="authors" lang="en">Yang Chen<sup>*</sup>, <strong>Zhenyu Huang<sup>*</sup></strong>, Wenbo Fu, Danyang Peng, Shi-Yu Tian, Kun-Yang Yu, Lan-Zhe Guo</p>
+            <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
+            <p class="paper-summary" data-cn="用时空事件图统一表示物体、探索边界和历史轨迹，让机器人在连续导航任务中复用经验。">A spatio-temporal event graph connects objects, exploration frontiers, and past trajectories so robots can reuse experience across navigation tasks.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2608.28279">arXiv</a></div>
+          </div>
+        </article>
 
-          <article class="paper" data-selected>
-            <div class="thumbnail">
-              <img src="./assets/harnessvln.webp" alt="HarnessVLN real-world navigation trajectories and humanoid robot experiments" data-cn-alt="HarnessVLN 人形机器人实验的真机导航轨迹">
+        <article class="paper" data-selected>
+          <div class="thumbnail">
+            <img src="./assets/harnessvln.webp" alt="HarnessVLN real-world navigation trajectories and humanoid robot experiments" data-cn-alt="HarnessVLN 人形机器人实验的真机导航轨迹">
+          </div>
+          <div>
+            <h3 lang="en">HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness</h3>
+            <p class="authors" lang="en">Yang Chen, Lirong Che, <strong>Zhenyu Huang</strong>, Wenbo Fu, Chuang Wang, Xu Cao, Daqi Liu, Yuzhe Yang, Jian Su, Lan-Zhe Guo</p>
+            <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
+            <p class="paper-summary" data-cn="用统一的工具接口组织免训练具身导航，将语言指令和物体目标导航部署到真实人形机器人上。">A unified agent harness supports training-free instruction following and object-goal navigation in simulation and on a humanoid robot.</p>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2609.15195">arXiv</a>
+              <a href="https://agibot-harnessvln.netlify.app/" data-cn="项目主页">Project</a>
+              <a href="https://github.com/AgibotGeneral/harnessvln" data-cn="代码">Code</a>
             </div>
-            <div>
-              <h3 lang="en">HarnessVLN: Unifying Training-Free Embodied Navigation through an Agent Harness</h3>
-              <p class="authors" lang="en">Yang Chen, Lirong Che, <strong>Zhenyu Huang</strong>, Wenbo Fu, Chuang Wang, Xu Cao, Daqi Liu, Yuzhe Yang, Jian Su, Lan-Zhe Guo</p>
-              <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
-              <p class="paper-summary" data-cn="用统一的工具接口组织免训练具身导航，将语言指令和物体目标导航部署到真实人形机器人上。">A unified agent harness supports training-free instruction following and object-goal navigation in simulation and on a humanoid robot.</p>
-              <div class="links">
-                <a href="https://arxiv.org/abs/2609.15195">arXiv</a>
-                <a href="https://agibot-harnessvln.netlify.app/" data-cn="项目主页">Project</a>
-                <a href="https://github.com/AgibotGeneral/harnessvln" data-cn="代码">Code</a>
-              </div>
-            </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="paper">
-            <div class="thumbnail">
-              <img src="./assets/resight.webp" alt="ReSight overview showing visual memory benchmarks and real robot patrols" data-cn-alt="ReSight 方法总览，包含视觉记忆评测和真机巡检" loading="lazy">
-            </div>
-            <div>
-              <h3 lang="en">ReSight: Task-Driven Self-Improving Memory for Embodied Agents</h3>
-              <p class="authors" lang="en">Lirong Che, Yang Chen, Yimeng Su, Daqi Liu, <strong>Zhenyu Huang</strong>, Jiong Wang, Yuzhe Yang, Xu Cao, Chuang Wang, Jian Su, Xueqian Wang</p>
-              <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
-              <p class="paper-summary" data-cn="从历史观测中构建可复用的记忆工具，让具身智能体应对原有工具无法解决的新任务。">An embodied agent builds reusable memory tools from past observations when a task exceeds its existing capabilities.</p>
-              <div class="links"><a href="https://arxiv.org/abs/2610.33487">arXiv</a></div>
-            </div>
-          </article>
+        <article class="paper">
+          <div class="thumbnail">
+            <img src="./assets/resight.webp" alt="ReSight overview showing visual memory benchmarks and real robot patrols" data-cn-alt="ReSight 方法总览，包含视觉记忆评测和真机巡检" loading="lazy">
+          </div>
+          <div>
+            <h3 lang="en">ReSight: Task-Driven Self-Improving Memory for Embodied Agents</h3>
+            <p class="authors" lang="en">Lirong Che, Yang Chen, Yimeng Su, Daqi Liu, <strong>Zhenyu Huang</strong>, Jiong Wang, Yuzhe Yang, Xu Cao, Chuang Wang, Jian Su, Xueqian Wang</p>
+            <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
+            <p class="paper-summary" data-cn="从历史观测中构建可复用的记忆工具，让具身智能体应对原有工具无法解决的新任务。">An embodied agent builds reusable memory tools from past observations when a task exceeds its existing capabilities.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2610.33487">arXiv</a></div>
+          </div>
+        </article>
 
-          <article class="paper">
-            <div class="thumbnail photo">
-              <img src="./assets/life.webp" alt="LIFE robot interacting with objects in an everyday indoor environment" data-cn-alt="LIFE 机器人在日常室内环境中的交互演示" loading="lazy">
+        <article class="paper">
+          <div class="thumbnail photo">
+            <img src="./assets/life.webp" alt="LIFE robot interacting with objects in an everyday indoor environment" data-cn-alt="LIFE 机器人在日常室内环境中的交互演示" loading="lazy">
+          </div>
+          <div>
+            <h3 lang="en">Learning to Live: A Step Toward Lifelong Embodied Intelligence</h3>
+            <p class="authors" lang="en">Lirong Che, Peidong Wang, Yimeng Su, Jiong Wang, Yang Chen, Wenbo Fu, <strong>Zhenyu Huang</strong>, Tiancheng Xu, Yuzhe Yang, Dongli Xie, Xu Cao, Chuang Wang, Daqi Liu, Jian Su</p>
+            <p class="venue" data-cn="arXiv 技术报告 · 2026">arXiv technical report · 2026</p>
+            <p class="paper-summary" data-cn="探索机器人如何在真实环境中持续观察、选择性地记忆，并积累可复用的能力。">LIFE studies how robots continuously observe, selectively remember, and develop reusable capabilities from experience.</p>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2611.00180">arXiv</a>
+              <a href="https://agibotgeneral.github.io/life-site/" data-cn="项目主页">Project</a>
+              <a href="https://github.com/AgibotTech/LIFE" data-cn="代码">Code</a>
             </div>
-            <div>
-              <h3 lang="en">Learning to Live: A Step Toward Lifelong Embodied Intelligence</h3>
-              <p class="authors" lang="en">Lirong Che, Peidong Wang, Yimeng Su, Jiong Wang, Yang Chen, Wenbo Fu, <strong>Zhenyu Huang</strong>, Tiancheng Xu, Yuzhe Yang, Dongli Xie, Xu Cao, Chuang Wang, Daqi Liu, Jian Su</p>
-              <p class="venue" data-cn="arXiv 技术报告 · 2026">arXiv technical report · 2026</p>
-              <p class="paper-summary" data-cn="探索机器人如何在真实环境中持续观察、选择性地记忆，并积累可复用的能力。">LIFE studies how robots continuously observe, selectively remember, and develop reusable capabilities from experience.</p>
-              <div class="links">
-                <a href="https://arxiv.org/abs/2611.00180">arXiv</a>
-                <a href="https://agibotgeneral.github.io/life-site/" data-cn="项目主页">Project</a>
-                <a href="https://github.com/AgibotTech/LIFE" data-cn="代码">Code</a>
-              </div>
-            </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="paper">
-            <div class="thumbnail">
-              <img src="./assets/maptab.webp" alt="MapTab benchmark overview with metro and travel map examples" data-cn-alt="MapTab 基准总览，展示地铁图和旅游地图任务" loading="lazy">
+        <article class="paper">
+          <div class="thumbnail">
+            <img src="./assets/maptab.webp" alt="MapTab benchmark overview with metro and travel map examples" data-cn-alt="MapTab 基准总览，展示地铁图和旅游地图任务" loading="lazy">
+          </div>
+          <div>
+            <h3 lang="en">MapTab: A Diagnostic Benchmark for Long-Horizon Multi-Criteria Multimodal Reasoning on Heterogeneous Topological Graphs</h3>
+            <p class="authors" lang="en">Ziqiao Shang, Lingyue Ge, Zian Xu, Zi-Jian Cheng, Shi-Yu Tian, <strong>Zhenyu Huang</strong>, Wenbo Fu, Weiming Wu, Yang Chen, Xiangwen Zhang, Yulan Hu, Bin Liu, Lan-Zhe Guo</p>
+            <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
+            <p class="paper-summary" data-cn="结合地图图像和结构化属性表，评测多模态模型在多约束条件下的路线规划能力。">A benchmark for multi-criteria route planning that requires reasoning across map images and structured tables.</p>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2602.18600">arXiv</a>
+              <a href="https://ziqiao-shang.github.io/MapTab-Leaderboard/" data-cn="项目主页">Project</a>
+              <a href="https://github.com/Ziqiao-Shang/MapTab" data-cn="代码">Code</a>
             </div>
-            <div>
-              <h3 lang="en">MapTab: A Diagnostic Benchmark for Long-Horizon Multi-Criteria Multimodal Reasoning on Heterogeneous Topological Graphs</h3>
-              <p class="authors" lang="en">Ziqiao Shang, Lingyue Ge, Zian Xu, Zi-Jian Cheng, Shi-Yu Tian, <strong>Zhenyu Huang</strong>, Wenbo Fu, Weiming Wu, Yang Chen, Xiangwen Zhang, Yulan Hu, Bin Liu, Lan-Zhe Guo</p>
-              <p class="venue" data-cn="arXiv 预印本 · 2026">arXiv preprint · 2026</p>
-              <p class="paper-summary" data-cn="结合地图图像和结构化属性表，评测多模态模型在多约束条件下的路线规划能力。">A benchmark for multi-criteria route planning that requires reasoning across map images and structured tables.</p>
-              <div class="links">
-                <a href="https://arxiv.org/abs/2602.18600">arXiv</a>
-                <a href="https://ziqiao-shang.github.io/MapTab-Leaderboard/" data-cn="项目主页">Project</a>
-                <a href="https://github.com/Ziqiao-Shang/MapTab" data-cn="代码">Code</a>
-              </div>
-            </div>
-          </article>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience" id="internships" aria-labelledby="internships-title">
+      <h2 id="internships-title" data-cn="实习经历">Internships</h2>
+      <article class="internship">
+        <div class="internship-logo"><img src="./assets/agibot-logo.webp" alt="" width="160" height="72"></div>
+        <div>
+          <h3 lang="en">AGIBOT</h3>
+          <p data-cn="具身agent算法实习生">Embodied Agent Algorithm Intern</p>
         </div>
-      </section>
-
-      <section class="experience" id="internships" aria-labelledby="internships-title">
-        <h2 id="internships-title" data-cn="实习经历">Internships</h2>
-        <article class="internship">
-          <div class="internship-logo"><img src="./assets/agibot-logo.webp" alt="" width="160" height="72"></div>
-          <div>
-            <h3 lang="en">AGIBOT</h3>
-            <p data-cn="具身agent算法实习生">Embodied Agent Algorithm Intern</p>
-          </div>
-          <time datetime="2026-09" data-cn="2026.09 至今">Sep 2026 – Present</time>
-        </article>
-        <article class="internship">
-          <div class="internship-logo"><img src="./assets/lamda-logo.webp" alt="" width="160" height="72"></div>
-          <div>
-            <h3 data-cn="南京大学 · LAMDA12">Nanjing University · LAMDA12</h3>
-            <p><span data-cn="科研实习生 · ">Research Intern · </span><a href="https://www.lamda.nju.edu.cn/guolz/" data-cn="郭兰哲老师课题组">Prof. Lan-Zhe Guo’s group</a></p>
-          </div>
-          <time datetime="2025-10" data-cn="2025.10 至今">Oct 2025 – Present</time>
-        </article>
-      </section>
-    </div>
+        <time datetime="2026-09" data-cn="2026.09 至今">Sep 2026 – Present</time>
+      </article>
+      <article class="internship">
+        <div class="internship-logo"><img src="./assets/lamda-logo.webp" alt="" width="160" height="72"></div>
+        <div>
+          <h3 data-cn="南京大学 · LAMDA12">Nanjing University · LAMDA12</h3>
+          <p><span data-cn="科研实习生 · ">Research Intern · </span><a href="https://www.lamda.nju.edu.cn/guolz/" data-cn="郭兰哲老师课题组">Prof. Lan-Zhe Guo’s group</a></p>
+        </div>
+        <time datetime="2025-10" data-cn="2025.10 至今">Oct 2025 – Present</time>
+      </article>
+    </section>
   </main>
 
   <script>
