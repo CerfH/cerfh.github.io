@@ -43,34 +43,40 @@
     .toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
     .layout { padding-block: clamp(2.3rem, 5vw, 4rem) 4rem; }
     .profile h1 {
-      font-family: var(--mono);
-      font-size: clamp(2.1rem, 6.5vw, 3.55rem);
-      font-weight: 680;
-      letter-spacing: -.065em;
-      line-height: 1.1;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 6.8vw, 3.75rem);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.05;
     }
     .secondary-name { margin-top: .35rem; color: var(--muted); font-size: 1rem; }
-    .affiliation { margin-top: 1.05rem; }
+    .affiliation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .15rem .75rem;
+      margin-top: .95rem;
+    }
     .affiliation h2 { font-size: 1.05rem; line-height: 1.4; }
-    .degree { margin-top: .2rem; font-size: .94rem; line-height: 1.5; }
+    .degree { font-size: .94rem; line-height: 1.5; }
     .degree a { text-decoration-color: #999; }
-    .class { margin-top: .2rem; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+    .class { flex-basis: 100%; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
     .research-note {
       margin-top: 1.35rem;
       padding: clamp(.9rem, 2.4vw, 1.25rem);
-      border: 1px solid #292929;
-      border-radius: .3rem;
-      color: #ededed;
-      background: #191919;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: #f2f2f2;
     }
     .research-note h2 {
       display: flex;
       align-items: baseline;
       gap: .55rem;
-      color: #cbcbcb;
+      color: var(--muted);
       font: 600 .83rem/1.45 var(--mono);
     }
-    .research-prompt { color: #f5f5f5; }
+    .research-prompt { display: inline-flex; align-items: baseline; color: var(--ink); }
+    .research-cursor { display: inline-block; }
     .intro { max-width: 64ch; margin-top: .4rem; line-height: 1.65; }
     .profile .links { margin-top: .75rem; font-size: .9rem; font-weight: 600; }
     .profile .links a, .paper .links a {
@@ -128,6 +134,15 @@
     .internship h3 { font-size: .98rem; }
     .internship p, .internship time { font-size: .87rem; color: var(--muted); }
     @media (prefers-reduced-motion: no-preference) {
+      .research-cursor { animation: terminal-pulse 420ms step-end 2; }
+      .intro { animation: intro-enter 260ms ease-out; }
+      @keyframes terminal-pulse {
+        50% { opacity: .2; }
+      }
+      @keyframes intro-enter {
+        from { opacity: .55; transform: translateY(3px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
       .toggle button, .section-heading-button, .profile .links a, .paper .links a {
         transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
       }
@@ -175,7 +190,7 @@
         <p class="class"><span data-cn="本科">Undergraduate</span> · 2024–2028</p>
       </div>
       <section class="research-note" aria-labelledby="research-note-title">
-        <h2 id="research-note-title"><span class="research-prompt" aria-hidden="true">&gt;_</span><span data-cn="研究方向">Research interests</span></h2>
+        <h2 id="research-note-title"><span class="research-prompt" aria-hidden="true">&gt;<span class="research-cursor">_</span></span><span data-cn="研究方向">Research interests</span></h2>
         <p class="intro" data-cn="我主要研究具身智能，关注机器人如何在陌生环境中导航，以及如何积累长期记忆、将过去的经验用到新任务中。">I work on embodied AI, with a focus on how robots navigate unfamiliar environments and reuse past experience across tasks through long-term memory.</p>
       </section>
       <div class="links">
