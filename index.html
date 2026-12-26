@@ -99,21 +99,7 @@
     }
     .publications { margin-top: clamp(2.15rem, 5vw, 3rem); }
     .section-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding-bottom: .8rem; border-bottom: 1px solid var(--line); }
-    .section-heading-button {
-      display: inline-block;
-      margin-inline-start: -.35rem;
-      padding: .13rem .35rem;
-      border: 0;
-      border-radius: .4rem;
-      color: inherit;
-      background: none;
-      cursor: pointer;
-      text-align: start;
-    }
-    .section-heading-button:hover, .section-heading-button:active {
-      color: var(--accent);
-      background: var(--wash);
-    }
+    .section-title h2 > span { display: inline-block; }
     .equal { color: var(--muted); font-size: .85rem; margin-top: .65rem; }
     .equal sup, .authors sup { color: var(--accent); font-weight: 750; }
     .paper { display: grid; grid-template-columns: minmax(10rem, 26%) minmax(0, 1fr); align-items: start; gap: 1.2rem; padding-block: 1.3rem; border-bottom: 1px solid var(--line); }
@@ -140,7 +126,7 @@
       @keyframes terminal-pulse {
         50% { opacity: .2; }
       }
-      .toggle button, .section-heading-button, .profile .links a, .paper .links a {
+      .toggle button, .profile .links a, .paper .links a {
         transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 150ms ease;
       }
       .toggle button:active { transform: scale(.96); }
@@ -154,6 +140,11 @@
       }
     }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .section-title h2:hover > span { animation: heading-bounce 350ms ease-in-out; }
+      @keyframes heading-bounce {
+        25% { transform: translateY(1px); }
+        60% { transform: translateY(-4px); }
+      }
       .thumbnail img, .internship-logo img { transition: transform 240ms ease; }
       .thumbnail:hover img, .internship-logo:hover img { transform: scale(1.05); }
     }
@@ -209,7 +200,7 @@
 
     <section class="publications" id="publications" aria-labelledby="papers-title">
       <div class="section-title">
-        <h2 id="papers-title"><button class="section-heading-button" type="button" data-cn="论文">Publications</button></h2>
+        <h2 id="papers-title"><span data-cn="论文">Publications</span></h2>
         <div class="toggle" role="group" aria-label="Filter publications" data-cn-label="筛选论文" id="publication-filter" hidden>
           <button type="button" data-filter="selected" data-cn="精选" aria-controls="paper-list" aria-pressed="true">Selected</button>
           <button type="button" data-filter="all" data-cn="全部" aria-controls="paper-list" aria-pressed="false">All</button>
@@ -299,7 +290,7 @@
 
     <section class="experience" id="internships" aria-labelledby="internships-title">
       <div class="section-title">
-        <h2 id="internships-title"><button class="section-heading-button" type="button" data-cn="实习经历">Internships</button></h2>
+        <h2 id="internships-title"><span data-cn="实习经历">Internships</span></h2>
       </div>
       <article class="internship">
         <div class="internship-logo"><img decoding="async" src="./assets/agibot-logo.webp" alt="" width="160" height="72"></div>
@@ -429,19 +420,6 @@
         state.view = button.dataset.filter;
         renderPapers();
         storeLocation();
-      });
-    }
-    for (const heading of document.querySelectorAll('.section-heading-button')) {
-      let animation;
-      heading.addEventListener('click', () => {
-        if (reducedMotion.matches) return;
-        animation?.cancel();
-        animation = heading.animate([
-          { transform: 'translateY(0) scale(1)', offset: 0 },
-          { transform: 'translateY(2px) scale(.97)', offset: .23 },
-          { transform: 'translateY(-3px) scale(1.02)', offset: .58 },
-          { transform: 'translateY(0) scale(1)', offset: 1 }
-        ], { duration: 350, easing: 'ease-in-out' });
       });
     }
     window.addEventListener('popstate', () => {
