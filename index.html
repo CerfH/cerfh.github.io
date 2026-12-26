@@ -141,9 +141,15 @@
         50% { opacity: .2; }
       }
       .toggle button, .section-heading-button, .profile .links a, .paper .links a {
-        transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+        transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 150ms ease;
       }
       .toggle button:active { transform: scale(.96); }
+      .profile .links a:active, .paper .links a:active { transform: translateY(1px); }
+      .item-arriving { animation: item-enter 280ms ease-out; }
+      @keyframes item-enter {
+        from { opacity: .72; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
     }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       .thumbnail img { transition: transform 240ms ease; }
@@ -377,7 +383,7 @@
       if (reducedMotion.matches) return;
 
       const characters = Array.from(introCopy.textContent);
-      const duration = 950;
+      const duration = state.language === 'zh-CN' ? 2800 : 3800;
       const start = performance.now();
       introTyping.hidden = false;
       intro.classList.add('is-typing');
@@ -431,6 +437,16 @@
     });
     render();
     typeIntro();
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const entryObserver = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('item-arriving');
+          entryObserver.unobserve(entry.target);
+        }
+      }, { threshold: .12 });
+      for (const item of document.querySelectorAll('.paper, .internship')) entryObserver.observe(item);
+    }
     document.querySelector('#language').hidden = false;
     document.querySelector('#publication-filter').hidden = false;
   </script>
